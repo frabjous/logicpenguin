@@ -17,7 +17,7 @@ The project bears some similarities to the [Carnap.io](https://carnap.io) projec
 
 ## Working examples
 
-Working examples of the problems and their interface can be found embedded in my own publicly accessible interactive lecture notes for my [Phil 110 sections](https://logic.umasscreate.net) at UMass.
+Working examples of the problems and their interface can be found embedded in my own publicly accessible interactive lecture notes for my [Phil 110 sections](https://people.umass.edu/klement/110) at UMass.
 
 For truth tables: <https://logicpenguin.com/lectures/kck/samp/2>
 
@@ -30,7 +30,7 @@ Obviously, the examples do not allow for saving answers since they do not use th
 ## Progress roadmap and todo
 
 - [x] Implement the core ES6 JavaScript Class modules shared by all the exercise types
-- [x] Implement all exercise types necessary for Hardegree’s [*Symbolic Logic: A First Course*](https://courses.umass.edu/phil110-gmh/MAIN/IHome-5.htm) for [UMass Phil 110 (Intro to Logic)](https://logic.umasscreate.net), including correctness checkers for all problem types
+- [x] Implement all exercise types necessary for Hardegree’s [*Symbolic Logic: A First Course*](https://courses.umass.edu/phil110-gmh/MAIN/IHome-5.htm) for [UMass Phil 110 (Intro to Logic)](https://people.umass.edu/klement/110), including correctness checkers for all problem types
     - [x] Multiple choice, including true/false
     - [x] Conclusion identification in prose arguments
     - [x] Validity/factually correctness/sound identification for simple arguments
@@ -60,7 +60,7 @@ Obviously, the examples do not allow for saving answers since they do not use th
     - [ ] create lecture notes hosted by LogicPenguin
     - [ ] importing from other courses
     - [ ] translate exercises between notations
-- [ ] Implement and convert existing other kinds of exercises, as used, e.g., in [UMass Phil 105 (Practical Reasoning)](https://logic.umasscreate.net/reasoning/), including non-automatically-graded varieties
+- [ ] Implement and convert existing other kinds of exercises, as used, e.g., in [UMass Phil 105 (Practical Reasoning)](https://people.umass.edu/klement/105), including non-automatically-graded varieties
     - [ ] Free text answer
     - [ ] Scriven diagrams (partly done)
     - [ ] Tableaux problems
