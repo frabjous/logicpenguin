@@ -203,6 +203,7 @@ export async function getgradesinfo(consumerkey, contextid, userid, launchid) {
   gradesinfo.allexercises = await getexercisesinfo(consumerkey, contextid);
   gradesinfo.usergrades = await lpdata.usergrades(consumerkey, contextid, userid);
   gradesinfo.extensions = await lpdata.userextensions(consumerkey, contextid, userid);
+  gradesinfo.locked = await lpdata.userlockedgrades(consumerkey, contextid, userid);
   gradesinfo.settings = getgradespagesettings(consumerkey, contextid);
   gradesinfo.name = lpdata.namefromlaunch(consumerkey, contextid, userid, 'grades', launchid);
   return gradesinfo;

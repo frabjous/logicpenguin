@@ -212,4 +212,12 @@ lpdata.usergrades = async function(consumerkey, contextid, userid) {
   return scores;
 }
 
+lpdata.userlockedgrades = async function(consumerkey, contextid, userid) {
+  const scoresdir = path.join(datadir, consumerkey, contextid, 'users', userid, 'scores');
+  const lockeddir = path.join(scoresdir, 'locked');
+  if (!lpfs.isdir(lockeddir)) return [];
+  const files = await lpfs.filesin(lockeddir);
+  return files.map((f)=>(path.basename(f)));
+}
+
 export default lpdata;

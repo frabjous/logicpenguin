@@ -17,6 +17,7 @@ function addrow(exnum) {
   });
   const extended = (exnum in (extensions ?? {}));
   const duetime = (extended) ? extensions[exnum] : allexercises[exnum].duetime;
+  const scorelocked = (locked.includes(exnum));
   const dtd = addelem('td', trow, {
     innerHTML: (new Date(duetime)).toLocaleString()
   });
@@ -31,7 +32,8 @@ function addrow(exnum) {
   let scorestr = tr('(not due yet)');
   if (exnum in (usergrades ?? {})) {
     trow.score = usergrades[exnum];
-    scorestr = prettyScore(trow.score, true);
+    trow.locked = scorelocked;
+    scorestr = prettyScore(trow.score, true) + ((trow.locked) ? ' <span title="locked as undroppable">🔒</span>' : '');
     hasscore = true;
   }
   if (!hasscore) {
@@ -41,7 +43,7 @@ function addrow(exnum) {
       } else {
         trow.score = 0;
         hasscore = true;
-        scorestr = prettyScore(trow.score);
+        scorestr = prettyScore(trow.score) + ((trow.locked) ? ' <span title="locked as undroppable">🔒</span>' : '');
       }
     }
   }
@@ -71,18 +73,22 @@ function addrow(exnum) {
 }
 
 function gradeAverage(usedrop, usehyps) {
-  let allscores = [];
+  let regscores = [];
+  let lockedscores = [];
   const allrows = document.getElementsByClassName("graderow");
   for (const trow of allrows) {
-    if (trow?.score !== false) {
-      allscores.push(trow.score);
+    if (trow?.locked) {
+      lockedscores.push(trow?.score ?? 0)
+    }
+    if (trow?.score !== false && !trow?.locked) {
+      regscores.push(trow.score);
       continue;
     }
     if (usehyps && trow?.hypinp) {
-      allscores.push(trow.hypinp.value/100);
+      regscores.push(parseFloat(trow.hypinp.value)/100);
     }
   }
-  allscores = allscores.sort();
+  let allscores = [...regscores.sort(), ...lockedscores];
   // drop lowest if specified to do so
   if (usedrop && settings?.drop) {
     allscores = allscores.slice(settings.drop);
@@ -122,7 +128,8 @@ const {
   extensions,
   settings,
   name,
-  usergrades
+  usergrades,
+  locked
 } = gradesinfo;
 let finalgrtotal = null;
 
